@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<!-- Приветственная карточка -->
+<div class="card bg-gradient-primary text-white mb-4">
+    <div class="card-body py-5">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 mb-2">Добро пожаловать, {{ username }}! </h1>
+                <p class="lead mb-0">Делитесь учебными материалами и помогайте другим студентам</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="display-1">📚</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Статистика -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-4 text-primary">{{ stats.my_materials }}</div>
+                <div class="text-muted">Моих материалов</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-4 text-primary">{{ stats.downloads }}</div>
+                <div class="text-muted">Скачиваний</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-4 text-primary">{{ stats.saved }}</div>
+                <div class="text-muted">Сохранено</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Быстрые действия -->
+<h3 class="mb-3"> Быстрые действия</h3>
+<div class="row mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="display-1 mb-2">📤</div>
+                <h5 class="card-title">Загрузить материал</h5>
+                <p class="card-text text-muted">Поделитесь своими конспектами, шпаргалками и решениями</p>
+                <a href="/upload" class="btn btn-primary">Загрузить →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="display-1 mb-2">📚</div>
+                <h5 class="card-title">Все материалы</h5>
+                <p class="card-text text-muted">Смотрите и скачивайте материалы других студентов</p>
+                <a href="/materials" class="btn btn-primary">Смотреть →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="display-1 mb-2">⭐</div>
+                <h5 class="card-title">Сохраненное</h5>
+                <p class="card-text text-muted">Ваши избранные материалы</p>
+                <a href="/saved" class="btn btn-primary">Открыть →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Мои последние материалы -->
+<h3 class="mb-3"> Мои последние материалы</h3>
+<div class="card">
+    <div class="card-body">
+        {% if recent_materials %}
+            <div class="list-group list-group-flush">
+                {% for material in recent_materials %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">{{ material.title }}</h6>
+                        <small class="text-muted">
+                            {{ material.subject }} - {{ material.course_number }} курс | 
+                            {{ material.created_at.strftime('%d.%m.%Y') }}
+                        </small>
+                        <br>
+                        <span class="badge {% if material.is_approved %}bg-success{% else %}bg-warning{% endif %} mt-1">
+                            {% if material.is_approved %} Одобрено{% else %}⏳ На модерации{% endif %}
+                        </span>
+                    </div>
+                    <a href="/material/{{ material.id }}" class="btn btn-sm btn-outline-primary">
+                        Просмотр →
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <div class="display-4 mb-3"></div>
+                <p class="text-muted">У вас пока нет загруженных материалов</p>
+                <a href="/upload" class="btn btn-primary"> Загрузить первый материал</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Дополнительные ссылки -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"> Все мои материалы</h5>
+                <p class="card-text text-muted">Просмотр и управление всеми вашими материалами</p>
+                <a href="/my-materials" class="btn btn-outline-primary">Перейти →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"> Мой профиль</h5>
+                <p class="card-text text-muted">Редактирование информации о себе</p>
+                <a href="/profile" class="btn btn-outline-primary">Перейти →</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

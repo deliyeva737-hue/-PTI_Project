@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Мои материалы{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">
+        <i class="fas fa-folder-open me-2 text-primary"></i>
+        Мои материалы
+    </h1>
+    <a href="/upload" class="btn btn-primary">
+        <i class="fas fa-upload me-2"></i>Загрузить материал
+    </a>
+</div>
+
+{% if materials %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Название</th>
+                    <th>Предмет</th>
+                    <th>Курс</th>
+                    <th>Тип</th>
+                    <th>Статус</th>
+                    <th>Статистика</th>
+                    <th>Дата</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for material in materials %}
+                <tr>
+                    <td>
+                        <strong>{{ material.title[:40] }}{% if material.title|length > 40 %}...{% endif %}</strong>
+                    </td>
+                    <td>
+                        <span class="badge bg-primary">{{ material.subject }}</span>
+                    </td>
+                    <td>{{ material.course_number }} курс</td>
+                    <td>
+                        {% if material.material_type == 'notes' %}Конспект
+                        {% elif material.material_type == 'cheatsheet' %}Шпаргалка
+                        {% elif material.material_type == 'homework' %} ДЗ
+                        {% elif material.material_type == 'lab' %}Лаба
+                        {% elif material.material_type == 'exam' %}Экзамен
+                        {% else %}Другое
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if material.is_approved %}
+                            <span class="badge bg-success">Одобрено</span>
+                        {% else %}
+                            <span class="badge bg-warning">На модерации</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <small class="text-muted">
+                            <i class="fas fa-eye me-1"></i> {{ material.views_count }}
+                            <i class="fas fa-download ms-2 me-1"></i> {{ material.downloads_count }}
+                        </small>
+                    </td>
+                    <td>
+                        <small class="text-muted">{{ material.created_at.strftime('%d.%m.%Y') }}</small>
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <a href="/material/{{ material.id }}" class="btn btn-outline-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button type="button" class="btn btn-outline-danger" onclick="confirmDelete({{ material.id }})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Статистика материалов -->
+<div class="row mt-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6 text-primary">{{ materials|length }}</div>
+                <div class="text-muted">Всего материалов</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6 text-success">{{ materials|selectattr('is_approved')|list|length }}</div>
+                <div class="text-muted">Одобрено</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6 text-warning">{{ materials|rejectattr('is_approved')|list|length }}</div>
+                <div class="text-muted">На модерации</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6 text-info">{{ materials|sum(attribute='downloads_count') }}</div>
+                <div class="text-muted">Всего скачиваний</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+    <div class="display-1 mb-3">📭</div>
+    <h4 class="text-muted mb-3">У вас пока нет загруженных материалов</h4>
+    <p class="text-muted mb-4">Станьте первым, кто поделится знаниями!</p>
+    <a href="/upload" class="btn btn-primary btn-lg">
+        <i class="fas fa-upload me-2"></i>Загрузить первый материал
+    </a>
+</div>
+{% endif %}
+
+<script>
+function confirmDelete(materialId) {
+    if (confirm('Вы уверены, что хотите удалить этот материал? Это действие нельзя отменить.')) {
+        fetch(`/delete_material/${materialId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Ошибка при удалении');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Ошибка при удалении');
+        });
+    }
+}
+</script>
+{% endblock %}

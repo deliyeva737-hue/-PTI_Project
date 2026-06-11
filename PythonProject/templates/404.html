@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card shadow">
+            <div class="card-body py-5">
+                <div class="display-1 text-muted mb-4">404</div>
+                <div class="display-6 mb-3">Страница найдена</div>
+                <p class="text-muted mb-4">
+                    К сожалению, страница, которую вы ищете, не существует или была перемещена.
+                </p>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-home me-2"></i>На главную
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Назад
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Полезные ссылки -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="mb-3">Что можно сделать:</h6>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="/" class="text-decoration-none d-block py-1">
+                                    <i class="fas fa-home me-1"></i> Главная страница
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="/materials" class="text-decoration-none d-block py-1">
+                                    <i class="fas fa-book me-1"></i> Все материалы
+                                </a>
+                            </div>
+                            {% if session.user_id %}
+                            <div class="col-6">
+                                <a href="/dashboard" class="text-decoration-none d-block py-1">
+                                    <i class="fas fa-tachometer-alt me-1"></i> Личный кабинет
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="/upload" class="text-decoration-none d-block py-1">
+                                    <i class="fas fa-upload me-1"></i> Загрузить материал
+                                </a>
+                            </div>
+                            {% else %}
+                            <div class="col-6">
+                                <a href="/login" class="text-decoration-none d-block py-1">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Войти
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="/register" class="text-decoration-none d-block py-1">
+                                    <i class="fas fa-user-plus me-1"></i> Зарегистрироваться
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

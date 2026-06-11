@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Сохраненные материалы{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">
+        <i class="fas fa-bookmark me-2 text-primary"></i>
+        Сохраненные материалы
+    </h1>
+    <a href="/materials" class="btn btn-outline-primary">
+        <i class="fas fa-search me-2"></i>Найти материалы
+    </a>
+</div>
+
+{% if materials %}
+<div class="row">
+    {% for material in materials %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="mb-2">
+                    <span class="badge bg-primary">{{ material.subject }}</span>
+                    <span class="badge bg-secondary">{{ material.course_number }} курс</span>
+                    <span class="badge bg-info">
+                        {% if material.material_type == 'notes' %}Конспект
+                        {% elif material.material_type == 'cheatsheet' %}Шпаргалка
+                        {% elif material.material_type == 'homework' %}ДЗ
+                        {% elif material.material_type == 'lab' %}Лаба
+                        {% elif material.material_type == 'exam' %}Экзамен
+                        {% else %}Другое
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <h5 class="card-title">
+                    <a href="/material/{{ material.id }}" class="text-decoration-none text-dark">
+                        {{ material.title[:60] }}{% if material.title|length > 60 %}...{% endif %}
+                    </a>
+                </h5>
+                
+                <p class="card-text small text-muted">
+                    {{ material.description[:100] }}{% if material.description and material.description|length > 100 %}...{% endif %}
+                    {% if not material.description %}<span class="text-muted">Описание отсутствует</span>{% endif %}
+                </p>
+                
+                <div class="small text-muted mb-3">
+                    <div><i class="fas fa-user me-1"></i> {{ material.author.username }}</div>
+                    <div><i class="fas fa-calendar me-1"></i> {{ material.created_at.strftime('%d.%m.%Y') }}</div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted">
+                        <i class="fas fa-eye me-1"></i> {{ material.views_count }}
+                        <i class="fas fa-download ms-2 me-1"></i> {{ material.downloads_count }}
+                    </small>
+                </div>
+                <div>
+                    <a href="/material/{{ material.id }}" class="btn btn-sm btn-outline-primary me-1">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <button onclick="removeFromSaved({{ material.id }}, this)" 
+                            class="btn btn-sm btn-outline-danger">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Статистика -->
+<div class="row mt-4">
+    <div class="col-md-6 mx-auto">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6 text-primary">{{ materials|length }}</div>
+                <div class="text-muted">Сохраненных материалов</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+    <div class="display-1 mb-3">⭐</div>
+    <h4 class="text-muted mb-3">У вас пока нет сохраненных материалов</h4>
+    <p class="text-muted mb-4">Сохраняйте понравившиеся материалы, чтобы не потерять их</p>
+    <a href="/materials" class="btn btn-primary btn-lg">
+        <i class="fas fa-search me-2"></i>Найти материалы
+    </a>
+</div>
+{% endif %}
+
+<script>
+function removeFromSaved(materialId, button) {
+    fetch(`/save_material/${materialId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (!data.saved) {
+            // Удаляем карточку материала
+            const card = button.closest('.col-md-6');
+            if (card) {
+                card.remove();
+            }
+            
+            // Показываем уведомление
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show';
+            alertDiv.innerHTML = `Материал удален из сохраненных<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.container').firstChild);
+            setTimeout(() => alertDiv.remove(), 3000);
+            
+            // Обновляем счетчик, если страница пустая
+            const remainingCards = document.querySelectorAll('.col-md-6').length;
+            if (remainingCards === 0) {
+                location.reload();
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Ошибка при удалении из сохраненных');
+    });
+}
+</script>
+{% endblock %}

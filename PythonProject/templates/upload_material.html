@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка материала{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-upload me-2 text-primary"></i>
+                    Загрузить материал
+                </h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Поделитесь своими учебными материалами с другими студентами
+                </p>
+                
+                <form method="POST" action="/upload" enctype="multipart/form-data">
+                    <!-- Поле для файла -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-file me-1 text-danger"></i> Файл материала *
+                        </label>
+                        <input type="file" name="file" class="form-control" 
+                               required accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+                        <div class="form-text">
+                            Поддерживаемые форматы: PDF, DOC, DOCX, TXT, JPG, PNG (макс. 50MB)
+                        </div>
+                    </div>
+                    
+                    <!-- Название -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-heading me-1"></i> Название материала *
+                        </label>
+                        <input type="text" name="title" class="form-control" 
+                               placeholder="Например: Конспект по математическому анализу" required>
+                    </div>
+                    
+                    <!-- Описание -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-align-left me-1"></i> Описание
+                        </label>
+                        <textarea name="description" class="form-control" rows="4" 
+                                  placeholder="Кратко опишите содержание материала..."></textarea>
+                        <div class="form-text">Необязательно, но поможет другим студентам понять, о чем материал</div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Предмет -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-book me-1"></i> Предмет *
+                            </label>
+                            <select name="subject" class="form-select" required>
+                                <option value="">-- Выберите предмет --</option>
+                                
+                                <optgroup label="МАТЕМАТИКА">
+                                    <option value="Математический анализ">Математический анализ</option>
+                                    <option value="Линейная алгебра">Линейная алгебра</option>
+                                    <option value="Аналитическая геометрия">Аналитическая геометрия</option>
+                                    <option value="Дифференциальные уравнения">Дифференциальные уравнения</option>
+                                    <option value="Теория вероятностей">Теория вероятностей</option>
+                                    <option value="Математическая статистика">Математическая статистика</option>
+                                    <option value="Дискретная математика">Дискретная математика</option>
+                                    <option value="Комплексный анализ">Комплексный анализ</option>
+                                    <option value="Функциональный анализ">Функциональный анализ</option>
+                                </optgroup>
+                                
+                                <optgroup label="ФИЗИКА">
+                                    <option value="Механика">Механика</option>
+                                    <option value="Термодинамика">Термодинамика</option>
+                                    <option value="Электродинамика">Электродинамика</option>
+                                    <option value="Оптика">Оптика</option>
+                                    <option value="Квантовая физика">Квантовая физика</option>
+                                    <option value="Молекулярная физика">Молекулярная физика</option>
+                                    <option value="Атомная физика">Атомная физика</option>
+                                    <option value="Физика конденсированного состояния">Физика конденсированного состояния</option>
+                                </optgroup>
+                                
+                                <optgroup label="ПРОГРАММИРОВАНИЕ">
+                                    <option value="Python">Python</option>
+                                    <option value="C++">C++</option>
+                                    <option value="Java">Java</option>
+                                    <option value="Алгоритмы и структуры данных">Алгоритмы и структуры данных</option>
+                                    <option value="Базы данных">Базы данных</option>
+                                    <option value="Web-разработка">Web-разработка</option>
+                                    <option value="Операционные системы">Операционные системы</option>
+                                    <option value="Компьютерные сети">Компьютерные сети</option>
+                                    <option value="Искусственный интеллект">Искусственный интеллект</option>
+                                    <option value="Машинное обучение">Машинное обучение</option>
+                                </optgroup>
+                                
+                                <optgroup label="ЯЗЫКИ">
+                                    <option value="Английский язык">Английский язык</option>
+                                    <option value="Русский язык">Русский язык</option>
+                                    <option value="Немецкий язык">Немецкий язык</option>
+                                    <option value="Французский язык">Французский язык</option>
+                                </optgroup>
+                                
+                                <optgroup label="ОБЩЕОБРАЗОВАТЕЛЬНЫЕ">
+                                    <option value="История">История</option>
+                                    <option value="Философия">Философия</option>
+                                    <option value="Экономика">Экономика</option>
+                                    <option value="Психология">Психология</option>
+                                    <option value="Социология">Социология</option>
+                                    <option value="Правоведение">Правоведение</option>
+                                </optgroup>
+                                
+                                <optgroup label="ДРУГИЕ ПРЕДМЕТЫ">
+                                    <option value="Химия">Химия</option>
+                                    <option value="Биология">Биология</option>
+                                    <option value="Астрономия">Астрономия</option>
+                                    <option value="Робототехника">Робототехника</option>
+                                    <option value="Электроника">Электроника</option>
+                                    <option value="Схемотехника">Схемотехника</option>
+                                </optgroup>
+                                
+                                <option value="Другое">Другое (напишите в описании)</option>
+                            </select>
+                            <div class="form-text">Выберите предмет из списка</div>
+                        </div>
+                        
+                        <!-- Курс -->
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-graduation-cap me-1"></i> Курс *
+                            </label>
+                            <select name="course_number" class="form-select" required>
+                                <option value="">Выберите курс</option>
+                                <option value="1">1 курс</option>
+                                <option value="2">2 курс</option>
+                                <option value="3">3 курс</option>
+                                <option value="4">4 курс</option>
+                                <option value="5">5 курс</option>
+                                <option value="6">6 курс</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Тип -->
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-tag me-1"></i> Тип *
+                            </label>
+                            <select name="material_type" class="form-select" required>
+                                <option value="">Выберите тип</option>
+                                <option value="notes">Конспекты лекций</option>
+                                <option value="cheatsheet">Шпаргалки</option>
+                                <option value="homework">Домашние задания</option>
+                                <option value="lab">Лабораторные работы</option>
+                                <option value="exam">Экзаменационные материалы</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/dashboard" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>Загрузить материал
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

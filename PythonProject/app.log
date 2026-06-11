@@ -1,0 +1,109 @@
+2026-05-26 23:01:07,936 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.31.34:5000
+2026-05-26 23:01:07,936 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-26 23:01:07,938 - werkzeug - INFO -  * Restarting with stat
+2026-05-26 23:01:08,447 - werkzeug - WARNING -  * Debugger is active!
+2026-05-26 23:01:08,448 - werkzeug - INFO -  * Debugger PIN: 344-026-603
+2026-05-26 23:01:21,901 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:21] "GET / HTTP/1.1" 200 -
+2026-05-26 23:01:21,911 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:21] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:01:21,912 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:21] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:01:23,037 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-05-26 23:01:29,086 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:29] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:01:29,208 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:29] "GET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-05-26 23:01:29,212 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:29] "GET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-05-26 23:01:29,258 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:29] "GET /register?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-05-26 23:01:35,684 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:35] "GET / HTTP/1.1" 200 -
+2026-05-26 23:01:35,691 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:35] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:01:35,693 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:35] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:01:37,875 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:37] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:01:37,883 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:37] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:01:37,884 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:37] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:01:40,832 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:40] "[35m[1mGET /login HTTP/1.1[0m" 500 -
+2026-05-26 23:01:40,839 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:40] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-05-26 23:01:40,840 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:40] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-05-26 23:01:40,870 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:40] "GET /login?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-05-26 23:01:43,377 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:43] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:01:43,385 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:43] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:01:43,386 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:01:43] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:01:59,850 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:01:59] "GET / HTTP/1.1" 200 -
+2026-05-26 23:01:59,911 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:01:59] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:01:59,913 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:01:59] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:02:00,829 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:00] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-05-26 23:02:02,063 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:02] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:02:02,070 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:02] "GET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-05-26 23:02:02,071 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:02] "GET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-05-26 23:02:02,108 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:02] "GET /register?__debugger__=yes&cmd=resource&f=console.png&s=eqBE64SbjT8eHiYDl2Jj HTTP/1.1" 200 -
+2026-05-26 23:02:02,126 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:02] "GET /register?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-05-26 23:02:04,460 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:04] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:02:04,468 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:04] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:02:04,469 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:04] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:02:04,480 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:02:04] "[36mGET /register?__debugger__=yes&cmd=resource&f=console.png&s=eqBE64SbjT8eHiYDl2Jj HTTP/1.1[0m" 304 -
+2026-05-26 23:05:21,233 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:05:21] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:05:21,241 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:05:21] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:05:21,244 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:05:21] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:05:28,424 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:28] "GET / HTTP/1.1" 200 -
+2026-05-26 23:05:28,433 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:28] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:05:28,437 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:28] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:05:30,039 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:30] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:05:30,047 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:30] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:05:30,048 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:30] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:05:30,060 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:30] "[36mGET /register?__debugger__=yes&cmd=resource&f=console.png&s=eqBE64SbjT8eHiYDl2Jj HTTP/1.1[0m" 304 -
+2026-05-26 23:05:33,496 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:33] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:05:33,504 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:33] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:05:33,505 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:33] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:05:33,515 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:33] "[36mGET /register?__debugger__=yes&cmd=resource&f=console.png&s=eqBE64SbjT8eHiYDl2Jj HTTP/1.1[0m" 304 -
+2026-05-26 23:05:35,750 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:35] "[35m[1mGET /login HTTP/1.1[0m" 500 -
+2026-05-26 23:05:35,757 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:35] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-05-26 23:05:35,758 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:35] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-05-26 23:05:35,771 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:35] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=eqBE64SbjT8eHiYDl2Jj HTTP/1.1" 200 -
+2026-05-26 23:05:35,786 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:05:35] "GET /login?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-05-26 23:10:44,275 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.31.34:5000
+2026-05-26 23:10:44,275 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-26 23:10:44,276 - werkzeug - INFO -  * Restarting with stat
+2026-05-26 23:10:44,780 - werkzeug - WARNING -  * Debugger is active!
+2026-05-26 23:10:44,781 - werkzeug - INFO -  * Debugger PIN: 344-026-603
+2026-05-26 23:10:48,758 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:10:48] "GET / HTTP/1.1" 200 -
+2026-05-26 23:10:48,822 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:10:48] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:10:48,826 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:10:48] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:10:59,369 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:10:59] "GET / HTTP/1.1" 200 -
+2026-05-26 23:10:59,432 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:10:59] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:10:59,435 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:10:59] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:11:01,845 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:11:01] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:11:01,988 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:11:01] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:11:01,997 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:11:01] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:11:02,031 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:11:02] "GET /register?__debugger__=yes&cmd=resource&f=console.png&s=LzHFS5epk3eRu1pGPlKL HTTP/1.1" 200 -
+2026-05-26 23:11:15,195 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:15] "GET / HTTP/1.1" 200 -
+2026-05-26 23:11:15,264 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:15] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:11:15,267 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:15] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:11:16,714 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:16] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:11:16,722 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:16] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:11:16,723 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:16] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:11:32,486 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:32] "[35m[1mGET /login HTTP/1.1[0m" 500 -
+2026-05-26 23:11:32,494 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:32] "[36mGET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:11:32,496 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:32] "[36mGET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:11:37,744 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:37] "[35m[1mGET /login HTTP/1.1[0m" 500 -
+2026-05-26 23:11:37,752 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:37] "[36mGET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:11:37,753 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:37] "[36mGET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:11:39,506 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:39] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:11:39,514 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:39] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:11:39,521 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:39] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:11:41,519 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:41] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-05-26 23:11:41,527 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:41] "[36mGET /register?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-05-26 23:11:41,529 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:11:41] "[36mGET /register?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-05-26 23:26:57,775 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.31.34:5000
+2026-05-26 23:26:57,775 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-26 23:26:57,776 - werkzeug - INFO -  * Restarting with stat
+2026-05-26 23:26:58,225 - werkzeug - WARNING -  * Debugger is active!
+2026-05-26 23:26:58,226 - werkzeug - INFO -  * Debugger PIN: 344-026-603
+2026-05-26 23:26:59,033 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:26:59] "GET / HTTP/1.1" 200 -
+2026-05-26 23:26:59,051 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:26:59] "[33mGET /static/style.css HTTP/1.1[0m" 404 -
+2026-05-26 23:26:59,053 - werkzeug - INFO - 192.168.31.34 - - [26/May/2026 23:26:59] "[33mGET /static/script.js HTTP/1.1[0m" 404 -
+2026-05-26 23:42:45,363 - werkzeug - INFO - 127.0.0.1 - - [26/May/2026 23:42:45] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -

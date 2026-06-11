@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Профиль header -->
+        <div class="card bg-gradient-primary text-white mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-body text-center py-5">
+                <div class="display-1 mb-3">👨‍🎓</div>
+                <h2 class="card-title mb-2">{{ user.full_name or user.username }}</h2>
+                <p class="text-white-50 mb-2">@{{ user.username }}</p>
+                <p class="text-white-50 mb-0">{{ user.email }}</p>
+            </div>
+        </div>
+        
+        <!-- Статистика -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <div class="display-4 text-primary">{{ materials|length }}</div>
+                        <div class="text-muted">Материалов</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <div class="display-4 text-primary">{{ user.course or '?' }}</div>
+                        <div class="text-muted">Курс</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <div class="display-4 text-primary">{{ user.created_at.strftime('%Y') if user.created_at else '2024' }}</div>
+                        <div class="text-muted">На сайте с</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Информация о пользователе -->
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-user-circle me-2"></i> Информация о пользователе</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr>
+                        <td style="width: 150px;"><strong>Полное имя:</strong></td>
+                        <td>{{ user.full_name or 'Не указано' }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Имя пользователя:</strong></td>
+                        <td>{{ user.username }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email:</strong></td>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Университет:</strong></td>
+                        <td>{{ user.university or 'МФТИ' }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Курс:</strong></td>
+                        <td>{{ user.course or 'Не указан' }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Дата регистрации:</strong></td>
+                        <td>{{ user.created_at.strftime('%d.%m.%Y в %H:%M') if user.created_at else 'Неизвестно' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Кнопка назад -->
+        <div class="text-center">
+            <a href="/dashboard" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i> Вернуться в кабинет
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
